@@ -10,81 +10,288 @@
     <title>Assignment 1</title>
     <link rel="stylesheet" href="styles.css" />
     <style>
-      li {
-        padding-left: 20px;
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
       }
-      #head1Style {
-        text-decoration: none;
-        color: inherit;
-        margin-left: -10px;
+      body {
+        margin: 0;
+        padding: 0;
       }
     </style>
   </head>
   <body>
-    <header>
-      <h1>Welcome to 김우현's</h1>
-    </header>
-    <main>
-      <section>
-        <p>Use the menu to select different Stylesheets</p>
-      </section>
-      <section>
-        <ui>
-          <li><a id="head1Style" href="styles1.html">Stylesheet 1</a></li>
-          <li><a id="head1Style" href="styles2.html">Stylesheet 2</a></li>
-          <li><a id="head1Style" href="styles3.html">Stylesheet 3</a></li>
-          <li><a id="head1Style" href="styles4.html">Stylesheet 4</a></li>
-          <li><a id="head1Style" href="noStyleSheet.html">No Stylesheet</a></li>
-        </ui>
-      </section>
-    </main>
+    <div
+      class="container"
+      style="
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: rgb(181, 74, 58);
+        min-height: 100vh;
+      "
+    >
+      <div style="color: white">
+        <div class="titleSection" style="padding: 20px">
+          <div style="font-size: 60px; font-weight: bold">
+            Welcome to 김우현's
+          </div>
+          <div style="font-size: 24px">
+            Use the menu to select different Stylesheets
+          </div>
+        </div>
+        <div style="padding: 5px">
+          <div
+            class="bodyContent"
+            style="
+              background-color: white;
+              color: rgb(181, 74, 58);
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              padding: 10px;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                justify-content: center;
+                align-items: center;
+              "
+            >
+              <div>
+                <div>
+                  <div
+                    style="font-size: 24px; font-weight: bold; margin-top: 10px"
+                  >
+                    Same Page Different Stylesheets
+                  </div>
+                  <div
+                    style="
+                      color: black;
+                      font-size: 12px;
+                      letter-spacing: 1px;
+                      margin-top: 10px;
+                    "
+                  >
+                    This is a demonstration of how different stylesheets can
+                    change the layout of your HTML page. You can change the
+                    layout of this page by selecting different stylesheets in
+                    the menu, or by selecting one of the following links:
+                  </div>
+                  <div style="font-size: 12px; letter-spacing: 1px">
+                    <a
+                      href="styles1.html"
+                      style="
+                        color: rgb(181, 74, 58);
+                        text-decoration-line: none;
+                      "
+                      >stylesheet1</a
+                    >,
+                    <a
+                      href="styles2.html"
+                      style="
+                        color: rgb(181, 74, 58);
+                        text-decoration-line: none;
+                      "
+                      >stylesheet2</a
+                    >,
+                    <a
+                      href="styles3.html"
+                      style="
+                        color: rgb(181, 74, 58);
+                        text-decoration-line: none;
+                      "
+                      >stylesheet3</a
+                    >,
+                    <a
+                      href="styles4.html"
+                      style="
+                        color: rgb(181, 74, 58);
+                        text-decoration-line: none;
+                      "
+                      >stylesheet4</a
+                    >.
+                  </div>
+                </div>
 
-    <header>
-      <h1>Same Page Different Stylesheets</h1>
-    </header>
-    <main>
-      <section>
-        <p>
-          This is a demonstration of how different stylesheets can change the
-          layout of your HTML page. You can change the layout of this page by
-          selecting different stylesheets in the menu, or by selecting one of
-          the following links:
-          <br />
-          <a href="styles1.html">Stylesheet1,</a>
-          <a href="styles2.html">Stylesheet2,</a>
-          <a href="styles3.html">Stylesheet3,</a>
-          <a href="styles4.html">Stylesheet4.</a>
-        </p>
-      </section>
-    </main>
+                <div>
+                  <div
+                    style="font-size: 24px; font-weight: bold; margin-top: 10px"
+                  >
+                    No Styles
+                  </div>
+                  <div
+                    style="
+                      color: black;
+                      font-size: 12px;
+                      letter-spacing: 1px;
+                      margin-top: 10px;
+                    "
+                  >
+                    This page uses DIV elements to group different sections of
+                    the HTML page. Click here to see how the page looks like
+                    with no stylesheet:
+                  </div>
+                  <div style="font-size: 12px; letter-spacing: 1px">
+                    <a
+                      href="noStyleSheet.html"
+                      style="
+                        color: rgb(181, 74, 58);
+                        text-decoration-line: none;
+                      "
+                      >No Stylesheet.</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
 
-    <header>
-      <h2>No Styles</h2>
-    </header>
-    <main>
-      <section>
-        <p>
-          This page uses DIV elements to group different sections of the HTML
-          page. Click here to see how the page looks like with no stylesheet:
-          <br />
-          <a href="noStyleSheet.html">No Stylesheet.</a>
-        </p>
-      </section>
-    </main>
+            <div
+              style="
+                width: 200px;
+                min-width: 200px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+              "
+            >
+              <div
+                style="
+                  font-size: 16.5px;
+                  width: 80%;
+                  padding: 6px 0px;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  background-color: rgb(181, 74, 58);
+                  margin: 4px;
+                  border-radius: 20px;
+                  text-decoration-line: none;
+                "
+              >
+                <a
+                  href="styles1.html"
+                  style="text-decoration-line: none; color: white"
+                  >Stylesheet1</a
+                >
+              </div>
 
-    <header>
-      <h3>Side-Bar</h3>
-    </header>
-    <main>
-      <section>
-        <p>
-          Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam
-          nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat
-          volutpat.
-        </p>
-      </section>
-      <section>
-        <p>
+              <div
+                style="
+                  font-size: 16.5px;
+                  width: 80%;
+                  padding: 6px 0px;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  background-color: white;
+                  border: 1px solid rgb(181, 74, 58);
+                  margin: 4px;
+                  border-radius: 20px;
+                  text-decoration-line: none;
+                  font-weight: bold;
+                "
+              >
+                <a
+                  href="styles2.html"
+                  style="text-decoration-line: none; color: rgb(181, 74, 58)"
+                  >Stylesheet2</a
+                >
+              </div>
+
+              <div
+                style="
+                  font-size: 16.5px;
+                  width: 80%;
+                  padding: 6px 0px;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  background-color: rgb(181, 74, 58);
+                  margin: 4px;
+                  border-radius: 20px;
+                  text-decoration-line: none;
+                "
+              >
+                <a
+                  href="styles3.html"
+                  style="text-decoration-line: none; color: white"
+                  >Stylesheet3</a
+                >
+              </div>
+
+              <div
+                style="
+                  font-size: 16.5px;
+                  width: 80%;
+                  padding: 6px 0px;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  background-color: rgb(181, 74, 58);
+                  margin: 4px;
+                  border-radius: 20px;
+                  text-decoration-line: none;
+                "
+              >
+                <a
+                  href="styles4.html"
+                  style="text-decoration-line: none; color: white"
+                  >Stylesheet4</a
+                >
+              </div>
+              <div
+                style="
+                  font-size: 16.5px;
+                  width: 80%;
+                  padding: 6px 0px;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  background-color: rgb(181, 74, 58);
+                  margin: 4px;
+                  border-radius: 20px;
+                  text-decoration-line: none;
+                "
+              >
+                <a
+                  href="noStyleSheet.html"
+                  style="text-decoration-line: none; color: white"
+                  >No Stylesheet</a
+                >
+              </div>
+            </div>
+          </div>
+          <div
+            style="
+              background-color: rgb(238, 217, 214);
+              color: rgb(181, 74, 58);
+              padding: 10px;
+            "
+          >
+            <div style="font-size: 20px; font-weight: bold">Side - Bar</div>
+            <div style="font-size: 16px; margin-top: 10px; margin-bottom: 20px">
+              Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam
+              nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam
+              erat volutpat.
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="footer"
+          style="
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 0.85px;
+            line-height: 1.8;
+            padding: 10px;
+          "
+        >
           Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam
           nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat
           volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation
@@ -93,8 +300,8 @@
           molestie consequat, vel illum dolore eu feugiat nulla facilisis at
           vero eros et accumsan et iusto odio dignissim qui blandit praesent
           luptatum zzril delenit augue duis dolore te feugait nulla facilisi.
-        </p>
-      </section>
-    </main>
+        </div>
+      </div>
+    </div>
   </body>
 </html>
