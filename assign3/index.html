@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>영화 데이터베이스</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="my.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-film"></i> 영화 데이터베이스
+        </a>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+      <div class="row">
+        <div class="col-12">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-collection-play"></i> 영화 목록</h2>
+            <a href="add.html" class="btn btn-primary">
+              <i class="bi bi-plus-circle"></i> 영화 추가
+            </a>
+          </div>
+
+          <!-- 데스크톱용 테이블 -->
+          <div class="d-none d-lg-block">
+            <div class="table-responsive">
+              <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                  <tr>
+                    <th>영화제목</th>
+                    <th>감독</th>
+                    <th>개봉년도</th>
+                    <th>평점</th>
+                    <th>관리</th>
+                  </tr>
+                </thead>
+                 <tbody id="movieTableBody">
+                   <!-- 영화 데이터는 JavaScript로 동적 로드 -->
+                 </tbody>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+           <!-- 모바일용 카드 -->
+           <div class="d-lg-none">
+             <div class="row" id="movieCardContainer">
+               <!-- 영화 카드는 JavaScript로 동적 로드 -->
+             </div>
+           </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="bg-dark text-light text-center py-3 mt-5">
+      <div class="container">
+        <p>&copy; 22100157 김우현 OSS 과제 3</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+     <script>
+       // 기본 영화 데이터
+       const defaultMovies = [
+         {
+           id: 1,
+           title: "어벤져스: 엔드게임",
+           director: "안소니 루소, 조 루소",
+           cast: "로버트 다우니 주니어, 크리스 에반스, 마크 러팔로, 크리스 헴스워스, 스칼렛 요한슨, 제레미 레너",
+           year: 2019,
+           rating: 9.2,
+           runtime: 181,
+           genre: "액션",
+           ageRating: "12세관람가",
+           plot: "타노스에 의해 절반의 생명체가 사라진 후, 살아남은 어벤져스들은 다시 한번 뭉쳐 절망적인 상황을 뒤바꿀 마지막 기회를 찾는다. 과거로 시간여행을 통해 무한석을 되찾고, 사라진 동료들을 되살리려는 계획을 세우지만, 타임 스톤의 힘은 예상치 못한 결과를 가져온다. 최종 결전을 통해 우주의 운명이 결정되는 감동적인 마블 시네마틱 유니버스의 피날레를 만나보자."
+         },
+         {
+           id: 2,
+           title: "겨울왕국 2",
+           director: "크리스 벅, 제니퍼 리",
+           cast: "크리스틴 벨, 이디나 멘젤, 조시 가드, 조나단 그로프",
+           year: 2019,
+           rating: 8.7,
+           runtime: 103,
+           genre: "애니메이션",
+           ageRating: "전체관람가",
+           plot: "아렌델 왕국의 엘사는 자신의 마법의 소리를 들었고, 안나, 올라프, 크리스토프, 스벤과 함께 자신의 운명을 찾아 위험한 여정을 떠난다."
+         },
+         {
+           id: 3,
+           title: "기생충",
+           director: "봉준호",
+           cast: "송강호, 이선균, 조여정, 최우식, 박소담",
+           year: 2019,
+           rating: 9.5,
+           runtime: 132,
+           genre: "드라마",
+           ageRating: "15세관람가",
+           plot: "반지하 아파트에서 살고 있는 기택 가족은 IT기업 CEO 박사장의 집에 취업하며 벌어지는 이야기."
+         },
+         {
+           id: 4,
+           title: "토르: 라그나로크",
+           director: "타이카 와이티티",
+           cast: "크리스 헴스워스, 톰 히들스턴, 케이트 블란쳇, 마크 러팔로",
+           year: 2017,
+           rating: 8.9,
+           runtime: 130,
+           genre: "액션",
+           ageRating: "12세관람가",
+           plot: "토르는 아스가르드를 구하기 위해 우주의 반대편에서 글래디에이터 경기에 참여해야 한다. 하지만 그가 만난 상대는 놀라운 동료 헐크다."
+         },
+         {
+           id: 5,
+           title: "아이언맨",
+           director: "존 파브로",
+           cast: "로버트 다우니 주니어, 테렌스 하워드, 제프 브리지스, 기네스 팰트로",
+           year: 2008,
+           rating: 8.5,
+           runtime: 126,
+           genre: "액션",
+           ageRating: "12세관람가",
+           plot: "천재 발명가이자 억만장자인 토니 스타크가 테러리스트들에게 납치된 후, 자신을 구하기 위해 만든 강력한 슈트를 통해 아이언맨이 된다."
+         },
+         {
+           id: 6,
+           title: "스파이더맨: 노 웨이 홈",
+           director: "존 왓츠",
+           cast: "톰 홀랜드, 젠데이아, 베네딕트 컴버배치, 알프레드 몰리나",
+           year: 2021,
+           rating: 9.1,
+           runtime: 148,
+           genre: "액션",
+           ageRating: "12세관람가",
+           plot: "스파이더맨의 정체가 드러난 후, 피터 파커는 닥터 스트레인지에게 도움을 요청하지만 위험한 마법으로 인해 멀티버스의 악당들이 현실로 침입한다."
+         },
+         {
+           id: 7,
+           title: "인터스텔라",
+           director: "크리스토퍼 놀란",
+           cast: "매튜 맥커너히, 앤 해서웨이, 제시카 차스테인, 마이클 케인",
+           year: 2014,
+           rating: 9.3,
+           runtime: 169,
+           genre: "SF",
+           ageRating: "12세관람가",
+           plot: "지구가 멸망 위기에 처한 미래, 전 우주비행사 쿠퍼는 인류를 구하기 위해 새로운 행성을 찾는 위험한 우주 여행에 나선다."
+         },
+         {
+           id: 8,
+           title: "어벤져스",
+           director: "조스 휘던",
+           cast: "로버트 다우니 주니어, 크리스 에반스, 마크 러팔로, 크리스 헴스워스, 스칼렛 요한슨, 제레미 레너",
+           year: 2012,
+           rating: 8.8,
+           runtime: 143,
+           genre: "액션",
+           ageRating: "12세관람가",
+           plot: "지구를 침공하려는 로키와 외계 군대에 맞서 아이언맨, 캡틴 아메리카, 토르, 헐크, 블랙 위도우, 호크아이가 처음으로 뭉친다."
+         },
+         {
+           id: 9,
+           title: "블랙 팬서",
+           director: "라이언 쿠글러",
+           cast: "채드윅 보스먼, 마이클 B. 조던, 루피타 뇽오, 다나이 구리라",
+           year: 2018,
+           rating: 8.9,
+           runtime: 134,
+           genre: "액션",
+           ageRating: "12세관람가",
+           plot: "와칸다의 왕이 된 티찰라는 과거의 적과 마주하게 되고, 와칸다와 전 세계의 운명을 좌우하는 갈등에 휘말린다."
+         },
+         {
+           id: 10,
+           title: "가디언즈 오브 갤럭시",
+           director: "제임스 건",
+           cast: "크리스 프랫, 조 샐다나, 데이브 바티스타, 빈 디젤, 브래들리 쿠퍼",
+           year: 2014,
+           rating: 8.6,
+           runtime: 121,
+           genre: "액션",
+           ageRating: "12세관람가",
+           plot: "우주에서 도둑질을 일삼던 스타로드와 그의 팀이 강력한 유물을 훔치면서 전 우주를 위협하는 위험에 맞서게 된다."
+         },
+         {
+           id: 11,
+           title: "토르",
+           director: "케네스 브래나",
+           cast: "크리스 헴스워스, 내털리 포트만, 톰 히들스턴, 안소니 홉킨스",
+           year: 2011,
+           rating: 8.2,
+           runtime: 115,
+           genre: "액션",
+           ageRating: "12세관람가",
+           plot: "아스가르드의 왕자 토르가 지구에 추방된 후, 자신의 진정한 힘을 깨닫고 아스가르드를 구하기 위해 싸우는 이야기."
+         },
+         {
+           id: 12,
+           title: "인셉션",
+           director: "크리스토퍼 놀란",
+           cast: "레오나르도 디카프리오, 마리옹 꼬띠아르, 톰 하디, 조셉 고든 레빗",
+           year: 2010,
+           rating: 9.4,
+           runtime: 148,
+           genre: "SF",
+           ageRating: "15세관람가",
+           plot: "꿈 속에서 정보를 훔치는 도미노 코브는 불가능한 임무를 받게 된다. 꿈 속에서 아이디어를 심는 인셉션을 수행해야 한다."
+         }
+       ];
+
+       // 페이지 로드 시 저장된 영화 데이터 표시
+       document.addEventListener("DOMContentLoaded", function () {
+         initializeMovies();
+         loadMovies();
+       });
+
+       function initializeMovies() {
+         // 로컬 스토리지에 기본 데이터가 없으면 초기화
+         const existingMovies = localStorage.getItem("movies");
+         if (!existingMovies) {
+           localStorage.setItem("movies", JSON.stringify(defaultMovies));
+         }
+       }
+
+       function loadMovies() {
+         const movies = JSON.parse(localStorage.getItem("movies") || "[]");
+
+         // 기존 테이블 내용 지우기
+         const tableBody = document.getElementById("movieTableBody");
+         tableBody.innerHTML = '';
+
+         // 기존 카드 내용 지우기
+         const cardContainer = document.getElementById("movieCardContainer");
+         cardContainer.innerHTML = '';
+
+         // 모든 영화 데이터 표시
+         movies.forEach((movie) => {
+           // 데스크톱 테이블에 추가
+           const row = document.createElement("tr");
+           row.innerHTML = `
+             <td><a href="view.html?id=${movie.id}" class="text-decoration-none">${movie.title}</a></td>
+             <td>${movie.director}</td>
+             <td>${movie.year}</td>
+             <td><span class="badge bg-warning text-dark"><i class="bi bi-star-fill"></i> ${movie.rating}</span></td>
+             <td><button class="btn btn-sm btn-outline-primary" onclick="location.href='edit.html?id=${movie.id}'"><i class="bi bi-pencil"></i></button></td>
+           `;
+           tableBody.appendChild(row);
+
+           // 모바일 카드에 추가
+           const cardDiv = document.createElement("div");
+           cardDiv.className = "col-12 mb-3";
+           cardDiv.innerHTML = `
+             <div class="card">
+               <div class="card-body">
+                 <h5 class="card-title">
+                   <a href="view.html?id=${movie.id}" class="text-decoration-none">${movie.title}</a>
+                 </h5>
+                 <p class="card-text">
+                   <strong>감독:</strong> ${movie.director}<br>
+                   <strong>개봉년도:</strong> ${movie.year}<br>
+                   <strong>장르:</strong> ${movie.genre}<br>
+                   <strong>평점:</strong> <span class="badge bg-warning text-dark"><i class="bi bi-star-fill"></i> ${movie.rating}</span>
+                 </p>
+                 <button class="btn btn-sm btn-outline-primary" onclick="location.href='edit.html?id=${movie.id}'">
+                   <i class="bi bi-pencil"></i> 수정
+                 </button>
+               </div>
+             </div>
+           `;
+           cardContainer.appendChild(cardDiv);
+         });
+       }
+     </script>
+  </body>
+</html>

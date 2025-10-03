@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>영화 수정 - 영화 데이터베이스</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="my.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-film"></i> 영화 데이터베이스
+        </a>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card">
+            <div class="card-header">
+              <h4><i class="bi bi-pencil-square"></i> 영화 정보 수정</h4>
+            </div>
+            <div class="card-body">
+              <form id="movieEditForm" novalidate>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="editTitle" class="form-label"
+                      >영화제목 <span class="text-danger">*</span></label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="editTitle"
+                      name="title"
+                      value="어벤져스: 엔드게임"
+                      required
+                    />
+                    <div class="invalid-feedback">
+                      영화제목을 입력해주세요. (2자 이상)
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="editDirector" class="form-label"
+                      >감독 <span class="text-danger">*</span></label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="editDirector"
+                      name="director"
+                      value="안소니 루소, 조 루소"
+                      required
+                    />
+                    <div class="invalid-feedback">
+                      감독명을 입력해주세요. (2자 이상)
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="editCast" class="form-label">주요 출연진</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="editCast"
+                    name="cast"
+                    value="로버트 다우니 주니어, 크리스 에반스, 마크 러팔로, 크리스 헴스워스, 스칼렛 요한슨, 제레미 레너"
+                    placeholder="예: 로버트 다우니 주니어, 크리스 에반스, 마크 러팔로"
+                  />
+                  <div class="form-text">
+                    주요 출연진을 쉼표로 구분하여 입력하세요.
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label for="editYear" class="form-label"
+                      >개봉년도 <span class="text-danger">*</span></label
+                    >
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="editYear"
+                      name="year"
+                      value="2019"
+                      min="1900"
+                      max="2030"
+                      required
+                    />
+                    <div class="invalid-feedback">
+                      올바른 개봉년도를 입력해주세요. (1900-2030)
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="editRating" class="form-label"
+                      >평점 <span class="text-danger">*</span></label
+                    >
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="editRating"
+                      name="rating"
+                      value="9.2"
+                      min="0"
+                      max="10"
+                      step="0.1"
+                      required
+                    />
+                    <div class="invalid-feedback">
+                      평점을 0-10 사이의 숫자로 입력해주세요.
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="editRuntime" class="form-label"
+                      >러닝타임 (분)</label
+                    >
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="editRuntime"
+                      name="runtime"
+                      value="181"
+                      min="1"
+                      max="500"
+                    />
+                    <div class="invalid-feedback">
+                      러닝타임을 1-500분 사이로 입력해주세요.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="editGenre" class="form-label"
+                      >장르 <span class="text-danger">*</span></label
+                    >
+                    <select
+                      class="form-select"
+                      id="editGenre"
+                      name="genre"
+                      required
+                    >
+                      <option value="">장르를 선택하세요</option>
+                      <option value="액션" selected>액션</option>
+                      <option value="드라마">드라마</option>
+                      <option value="코미디">코미디</option>
+                      <option value="SF">SF</option>
+                      <option value="공포">공포</option>
+                      <option value="로맨스">로맨스</option>
+                      <option value="스릴러">스릴러</option>
+                      <option value="판타지">판타지</option>
+                      <option value="애니메이션">애니메이션</option>
+                      <option value="다큐멘터리">다큐멘터리</option>
+                    </select>
+                    <div class="invalid-feedback">장르를 선택해주세요.</div>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="editAgeRating" class="form-label"
+                      >관람등급</label
+                    >
+                    <select
+                      class="form-select"
+                      id="editAgeRating"
+                      name="ageRating"
+                    >
+                      <option value="">관람등급을 선택하세요</option>
+                      <option value="전체관람가">전체관람가</option>
+                      <option value="12세관람가" selected>12세관람가</option>
+                      <option value="15세관람가">15세관람가</option>
+                      <option value="18세관람가">18세관람가</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="editPlot" class="form-label">줄거리</label>
+                  <textarea
+                    class="form-control"
+                    id="editPlot"
+                    name="plot"
+                    rows="4"
+                    placeholder="영화의 줄거리를 간단히 입력하세요."
+                  >
+타노스에 의해 절반의 생명체가 사라진 후, 살아남은 어벤져스들은 다시 한번 뭉쳐 절망적인 상황을 뒤바꿀 마지막 기회를 찾는다. 과거로 시간여행을 통해 무한석을 되찾고, 사라진 동료들을 되살리려는 계획을 세우지만, 타임 스톤의 힘은 예상치 못한 결과를 가져온다. 최종 결전을 통해 우주의 운명이 결정되는 감동적인 마블 시네마틱 유니버스의 피날레를 만나보자.</textarea
+                  >
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="location.href='index.html'"
+                  >
+                    <i class="bi bi-x-circle"></i> 취소
+                  </button>
+                  <button type="submit" class="btn btn-warning">
+                    <i class="bi bi-check-circle"></i> 수정 완료
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="bg-dark text-light text-center py-3 mt-5">
+      <div class="container">
+        <p>&copy; 22100157 김우현 OSS 과제 3</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // 페이지 로드 시 영화 데이터 로드 및 Validation
+      document.addEventListener("DOMContentLoaded", function () {
+        // URL에서 영화 ID 가져오기
+        const urlParams = new URLSearchParams(window.location.search);
+        const movieId = urlParams.get("id");
+
+        if (movieId) {
+          // 로컬 스토리지에서 영화 데이터 로드
+          const movies = JSON.parse(localStorage.getItem("movies") || "[]");
+          const movie = movies.find((m) => m.id == movieId);
+
+          if (movie) {
+            // 폼에 데이터 채우기
+            document.getElementById("editTitle").value = movie.title;
+            document.getElementById("editDirector").value = movie.director;
+            document.getElementById("editCast").value = movie.cast || "";
+            document.getElementById("editYear").value = movie.year;
+            document.getElementById("editRating").value = movie.rating;
+            document.getElementById("editRuntime").value = movie.runtime || "";
+            document.getElementById("editGenre").value = movie.genre;
+            document.getElementById("editAgeRating").value =
+              movie.ageRating || "";
+            document.getElementById("editPlot").value = movie.plot || "";
+          }
+        }
+
+        const form = document.getElementById("movieEditForm");
+        const titleInput = document.getElementById("editTitle");
+        const directorInput = document.getElementById("editDirector");
+        const yearInput = document.getElementById("editYear");
+        const ratingInput = document.getElementById("editRating");
+        const runtimeInput = document.getElementById("editRuntime");
+        const genreSelect = document.getElementById("editGenre");
+
+        // 1. 영화제목 Validation (2자 이상)
+        titleInput.addEventListener("blur", function () {
+          if (this.value.length < 2) {
+            this.classList.add("is-invalid");
+          } else {
+            this.classList.remove("is-invalid");
+            this.classList.add("is-valid");
+          }
+        });
+
+        // 2. 감독명 Validation (2자 이상)
+        directorInput.addEventListener("blur", function () {
+          if (this.value.length < 2) {
+            this.classList.add("is-invalid");
+          } else {
+            this.classList.remove("is-invalid");
+            this.classList.add("is-valid");
+          }
+        });
+
+        // 3. 개봉년도 Validation (1900-2030)
+        yearInput.addEventListener("blur", function () {
+          const year = parseInt(this.value);
+          if (isNaN(year) || year < 1900 || year > 2030) {
+            this.classList.add("is-invalid");
+          } else {
+            this.classList.remove("is-invalid");
+            this.classList.add("is-valid");
+          }
+        });
+
+        // 4. 평점 Validation (0-10)
+        ratingInput.addEventListener("blur", function () {
+          const rating = parseFloat(this.value);
+          if (isNaN(rating) || rating < 0 || rating > 10) {
+            this.classList.add("is-invalid");
+          } else {
+            this.classList.remove("is-invalid");
+            this.classList.add("is-valid");
+          }
+        });
+
+        // 5. 러닝타임 Validation (1-500분)
+        runtimeInput.addEventListener("blur", function () {
+          if (this.value !== "") {
+            const runtime = parseInt(this.value);
+            if (isNaN(runtime) || runtime < 1 || runtime > 500) {
+              this.classList.add("is-invalid");
+            } else {
+              this.classList.remove("is-invalid");
+              this.classList.add("is-valid");
+            }
+          } else {
+            this.classList.remove("is-invalid");
+          }
+        });
+
+        // 6. 장르 Validation (필수 선택)
+        genreSelect.addEventListener("change", function () {
+          if (this.value === "") {
+            this.classList.add("is-invalid");
+          } else {
+            this.classList.remove("is-invalid");
+            this.classList.add("is-valid");
+          }
+        });
+
+        // 폼 제출 시 전체 Validation
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          let isValid = true;
+
+          // 필수 필드 검증
+          if (titleInput.value.length < 2) {
+            titleInput.classList.add("is-invalid");
+            isValid = false;
+          }
+
+          if (directorInput.value.length < 2) {
+            directorInput.classList.add("is-invalid");
+            isValid = false;
+          }
+
+          const year = parseInt(yearInput.value);
+          if (isNaN(year) || year < 1900 || year > 2030) {
+            yearInput.classList.add("is-invalid");
+            isValid = false;
+          }
+
+          const rating = parseFloat(ratingInput.value);
+          if (isNaN(rating) || rating < 0 || rating > 10) {
+            ratingInput.classList.add("is-invalid");
+            isValid = false;
+          }
+
+          if (genreSelect.value === "") {
+            genreSelect.classList.add("is-invalid");
+            isValid = false;
+          }
+
+          if (isValid) {
+            if (confirm("게시물을 수정할까요?")) {
+              alert("게시물이 수정되었습니다.");
+
+              // URL에서 영화 ID 가져오기
+              const urlParams = new URLSearchParams(window.location.search);
+              const movieId = urlParams.get("id");
+
+              if (movieId) {
+                // 로컬 스토리지에서 영화 데이터 업데이트
+                let movies = JSON.parse(localStorage.getItem("movies") || "[]");
+                const movieIndex = movies.findIndex(
+                  (movie) => movie.id == movieId
+                );
+
+                if (movieIndex !== -1) {
+                  movies[movieIndex] = {
+                    ...movies[movieIndex],
+                    title: titleInput.value,
+                    director: directorInput.value,
+                    cast: document.getElementById("editCast").value,
+                    year: yearInput.value,
+                    rating: ratingInput.value,
+                    runtime: document.getElementById("editRuntime").value,
+                    genre: genreSelect.value,
+                    ageRating: document.getElementById("editAgeRating").value,
+                    plot: document.getElementById("editPlot").value,
+                  };
+                  localStorage.setItem("movies", JSON.stringify(movies));
+                }
+              }
+
+              location.href = "index.html";
+            }
+          } else {
+            alert("입력 정보를 다시 확인해주세요.");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

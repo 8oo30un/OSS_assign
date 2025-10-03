@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>영화 상세보기 - 영화 데이터베이스</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="my.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-film"></i> 영화 데이터베이스
+        </a>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="card">
+            <div
+              class="card-header d-flex justify-content-between align-items-center"
+            >
+              <h4><i class="bi bi-film"></i> 영화 상세정보</h4>
+              <div class="btn-group" role="group">
+                <a href="add.html" class="btn btn-success btn-sm">
+                  <i class="bi bi-plus-circle"></i> 추가
+                </a>
+                <a href="#" id="editButton" class="btn btn-warning btn-sm">
+                  <i class="bi bi-pencil"></i> 수정
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-danger btn-sm"
+                  onclick="deleteMovie()"
+                >
+                  <i class="bi bi-trash"></i> 삭제
+                </button>
+                <a href="index.html" class="btn btn-secondary btn-sm">
+                  <i class="bi bi-list"></i> 목록
+                </a>
+              </div>
+            </div>
+            <div class="card-body">
+              <!-- 영화 정보 표시 -->
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="text-center mb-4">
+                    <div class="movie-poster-placeholder">
+                      <i class="bi bi-image display-1 text-muted"></i>
+                      <p class="text-muted mt-2">영화 포스터</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-8">
+                  <h2 class="movie-title" id="movieTitle">
+                    어벤져스: 엔드게임
+                  </h2>
+                  <div class="movie-rating mb-3">
+                    <span
+                      class="badge bg-warning text-dark fs-6"
+                      id="movieRating"
+                    >
+                      <i class="bi bi-star-fill"></i> 9.2/10
+                    </span>
+                  </div>
+
+                  <div class="movie-info">
+                    <div class="row mb-3">
+                      <div class="col-sm-3"><strong>감독:</strong></div>
+                      <div class="col-sm-9" id="movieDirector">
+                        안소니 루소, 조 루소
+                      </div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <div class="col-sm-3"><strong>주요 출연진:</strong></div>
+                      <div class="col-sm-9" id="movieCast">
+                        로버트 다우니 주니어, 크리스 에반스, 마크 러팔로, 크리스
+                        헴스워스, 스칼렛 요한슨, 제레미 레너
+                      </div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <div class="col-sm-3"><strong>개봉년도:</strong></div>
+                      <div class="col-sm-9" id="movieYear">2019년</div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <div class="col-sm-3"><strong>장르:</strong></div>
+                      <div class="col-sm-9" id="movieGenre">
+                        <span class="badge bg-primary">액션</span>
+                        <span class="badge bg-secondary">SF</span>
+                        <span class="badge bg-info">판타지</span>
+                      </div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <div class="col-sm-3"><strong>러닝타임:</strong></div>
+                      <div class="col-sm-9" id="movieRuntime">181분</div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <div class="col-sm-3"><strong>관람등급:</strong></div>
+                      <div class="col-sm-9" id="movieAgeRating">
+                        <span class="badge bg-success">12세관람가</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <hr />
+
+              <div class="movie-plot">
+                <h5><i class="bi bi-book"></i> 줄거리</h5>
+                <p class="text-muted" id="moviePlot">
+                  타노스에 의해 절반의 생명체가 사라진 후, 살아남은 어벤져스들은
+                  다시 한번 뭉쳐 절망적인 상황을 뒤바꿀 마지막 기회를 찾는다.
+                  과거로 시간여행을 통해 무한석을 되찾고, 사라진 동료들을
+                  되살리려는 계획을 세우지만, 타임 스톤의 힘은 예상치 못한
+                  결과를 가져온다. 최종 결전을 통해 우주의 운명이 결정되는
+                  감동적인 마블 시네마틱 유니버스의 피날레를 만나보자.
+                </p>
+              </div>
+
+              <div class="movie-stats mt-4">
+                <h5><i class="bi bi-graph-up"></i> 영화 정보</h5>
+                <div class="row">
+                  <div class="col-md-3 col-6 mb-2">
+                    <div class="stat-item">
+                      <small class="text-muted">전세계 박스오피스</small><br />
+                      <strong>$2.798억</strong>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-6 mb-2">
+                    <div class="stat-item">
+                      <small class="text-muted">제작비</small><br />
+                      <strong>$3.56억</strong>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-6 mb-2">
+                    <div class="stat-item">
+                      <small class="text-muted">IMDb 평점</small><br />
+                      <strong>8.4/10</strong>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-6 mb-2">
+                    <div class="stat-item">
+                      <small class="text-muted">로튼토마토</small><br />
+                      <strong>94%</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="bg-dark text-light text-center py-3 mt-5">
+      <div class="container">
+        <p>&copy; 22100157 김우현 OSS 과제 3</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // 페이지 로드 시 영화 데이터 표시
+      document.addEventListener("DOMContentLoaded", function () {
+        loadMovieData();
+      });
+
+      function loadMovieData() {
+        // URL에서 영화 ID 가져오기
+        const urlParams = new URLSearchParams(window.location.search);
+        const movieId = urlParams.get("id");
+
+        if (movieId) {
+          // 로컬 스토리지에서 영화 데이터 로드
+          const movies = JSON.parse(localStorage.getItem("movies") || "[]");
+          const movie = movies.find((m) => m.id == movieId);
+
+          if (movie) {
+            // 페이지에 데이터 표시
+            document.getElementById("movieTitle").textContent = movie.title;
+            document.getElementById(
+              "movieRating"
+            ).innerHTML = `<i class="bi bi-star-fill"></i> ${movie.rating}/10`;
+            document.getElementById("movieDirector").textContent =
+              movie.director;
+            document.getElementById("movieCast").textContent =
+              movie.cast || "정보 없음";
+            document.getElementById("movieYear").textContent =
+              movie.year + "년";
+            document.getElementById(
+              "movieGenre"
+            ).innerHTML = `<span class="badge bg-primary">${movie.genre}</span>`;
+            document.getElementById("movieRuntime").textContent = movie.runtime
+              ? movie.runtime + "분"
+              : "정보 없음";
+            document.getElementById("movieAgeRating").innerHTML =
+              movie.ageRating
+                ? `<span class="badge bg-success">${movie.ageRating}</span>`
+                : "정보 없음";
+            document.getElementById("moviePlot").textContent =
+              movie.plot || "줄거리 정보가 없습니다.";
+
+            // 수정 버튼 링크 설정
+            document.getElementById(
+              "editButton"
+            ).href = `edit.html?id=${movie.id}`;
+          }
+        }
+      }
+
+      function deleteMovie() {
+        if (confirm("게시물을 삭제할까요?")) {
+          // URL에서 영화 ID 가져오기
+          const urlParams = new URLSearchParams(window.location.search);
+          const movieId = urlParams.get("id");
+
+          if (movieId) {
+            // 로컬 스토리지에서 영화 삭제
+            let movies = JSON.parse(localStorage.getItem("movies") || "[]");
+            movies = movies.filter((movie) => movie.id != movieId);
+            localStorage.setItem("movies", JSON.stringify(movies));
+          }
+
+          alert("게시물이 삭제되었습니다.");
+          location.href = "index.html";
+        }
+      }
+    </script>
+  </body>
+</html>
